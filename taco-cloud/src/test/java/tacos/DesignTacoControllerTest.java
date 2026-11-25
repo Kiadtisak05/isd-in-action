@@ -45,6 +45,7 @@ public class DesignTacoControllerTest {
     ingredients = Arrays.asList(
       new Ingredient("FLTO", "Flour Tortilla", Type.WRAP),
       new Ingredient("COTO", "Corn Tortilla", Type.WRAP),
+      new Ingredient("WWTO", "Whole Wheat Tortilla", Type.WRAP),
       new Ingredient("GRBF", "Ground Beef", Type.PROTEIN),
       new Ingredient("CARN", "Carnitas", Type.PROTEIN),
       new Ingredient("TMTO", "Diced Tomatoes", Type.VEGGIES),
@@ -52,7 +53,9 @@ public class DesignTacoControllerTest {
       new Ingredient("CHED", "Cheddar", Type.CHEESE),
       new Ingredient("JACK", "Monterrey Jack", Type.CHEESE),
       new Ingredient("SLSA", "Salsa", Type.SAUCE),
-      new Ingredient("SRCR", "Sour Cream", Type.SAUCE)
+      new Ingredient("SRCR", "Sour Cream", Type.SAUCE),
+      new Ingredient("COLA", "Cola", Type.DRINK),
+      new Ingredient("WATR", "Mineral Water", Type.DRINK)
     );
 
     when(ingredientRepository.findAll())
@@ -79,11 +82,12 @@ public class DesignTacoControllerTest {
     mockMvc.perform(get("/design"))
         .andExpect(status().isOk())
         .andExpect(view().name("design"))
-        .andExpect(model().attribute("wrap", ingredients.subList(0, 2)))
-        .andExpect(model().attribute("protein", ingredients.subList(2, 4)))
-        .andExpect(model().attribute("veggies", ingredients.subList(4, 6)))
-        .andExpect(model().attribute("cheese", ingredients.subList(6, 8)))
-        .andExpect(model().attribute("sauce", ingredients.subList(8, 10)));
+        .andExpect(model().attribute("wrap", ingredients.subList(0, 3)))
+        .andExpect(model().attribute("protein", ingredients.subList(3, 5)))
+        .andExpect(model().attribute("veggies", ingredients.subList(5, 7)))
+        .andExpect(model().attribute("cheese", ingredients.subList(7, 9)))
+        .andExpect(model().attribute("sauce", ingredients.subList(9, 11)))
+        .andExpect(model().attribute("drink", ingredients.subList(11, 13)));
   }
 
   @Test

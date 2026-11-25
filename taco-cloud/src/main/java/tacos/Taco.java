@@ -3,6 +3,7 @@ package tacos;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.math.BigDecimal;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -34,6 +35,13 @@ public class Taco {
   
   public void addIngredient(Ingredient ingredient) {
     this.ingredients.add(ingredient);
+  }
+
+  public BigDecimal getPrice() {
+    return ingredients.stream()
+        .map(Ingredient::getPrice)
+        .filter(price -> price != null)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 
 }

@@ -18,8 +18,10 @@
       <ul>
         <li th:each="taco : ${tacoOrder.tacos}">
             <span th:text="${taco.name}">taco name</span>
+            - <span th:text="${#numbers.formatCurrency(taco.price)}">$0.00</span>
        </li>
       </ul>
+      <p><strong>Order total: <span th:text="${#numbers.formatCurrency(tacoOrder.totalPrice)}">$0.00</span></strong></p>
       
       <div th:if="${#fields.hasErrors()}">
         <span class="validationError">

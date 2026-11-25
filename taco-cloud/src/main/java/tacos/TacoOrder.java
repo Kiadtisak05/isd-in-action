@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.math.BigDecimal;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -61,5 +62,17 @@ public class TacoOrder implements Serializable {
 
   public void addTaco(Taco taco) {
     this.tacos.add(taco);
+  }
+
+  public BigDecimal getTotalPrice() {
+    return tacos.stream()
+        .map(Taco::getPrice)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+  }
+
+  public void removeTaco(int index) {
+    if (index >= 0 && index < tacos.size()) {
+      tacos.remove(index);
+    }
   }
 }
