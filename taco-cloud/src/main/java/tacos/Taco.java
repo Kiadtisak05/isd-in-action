@@ -1,9 +1,9 @@
 package tacos;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.math.BigDecimal;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -38,10 +38,12 @@ public class Taco {
   }
 
   public BigDecimal getPrice() {
-    return ingredients.stream()
-        .map(Ingredient::getPrice)
-        .filter(price -> price != null)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    BigDecimal total = BigDecimal.ZERO;
+    if (ingredients != null) {
+      for (Ingredient ingredient : ingredients) {
+        total = total.add(ingredient.getPrice());
+      }
+    }
+    return total;
   }
-
 }
