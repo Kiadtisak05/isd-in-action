@@ -5,6 +5,15 @@ spring:
   datasource:
     generate-unique-name: false
     name: tacocloud
+    # H2 stored in a file so users and orders survive a restart.
+    # Kept in the home folder (outside OneDrive) so syncing can't lock the file.
+    url: jdbc:h2:file:~/taco-cloud-data/tacocloud
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      # file DBs are not dropped/created automatically like in-memory ones
+      ddl-auto: update
 
 logging:
   level:
