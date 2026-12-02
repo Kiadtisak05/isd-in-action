@@ -150,12 +150,19 @@ public class DesignAndOrderTacosBrowserTest {
     browser.manage().deleteAllCookies();
     browser.get(homePageUrl());
     clickDesignATaco();
+    // /design now requires authentication
+    assertLandedOnLoginPage();
+    doRegistration("testuser4", "testpassword");
+    assertLandedOnLoginPage();
+    doLogin("testuser4", "testpassword");
+
     buildAndSubmitATaco("Price Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
     browser.get(homePageUrl() + "cart");
 
     assertThat(browser.getPageSource()).contains("Price Taco", "$6.25", "Total", "Remove");
     browser.findElement(By.cssSelector("form[action='/cart/remove'] button")).click();
     assertThat(browser.getPageSource()).contains("Your cart is currently empty.");
+    doLogout();
   }
 
   private void assertDesignPageElements() {

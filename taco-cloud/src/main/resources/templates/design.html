@@ -10,7 +10,7 @@
     <h1>Design your taco!</h1>
     <img th:src="@{/images/TacoCloud.png}"/>
 
-    <form method="POST" th:object="${taco}">
+    <form method="POST" th:action="@{/design}" th:object="${taco}" id="tacoForm">
 
     <span class="validationError"
           th:if="${#fields.hasErrors('ingredients')}"
@@ -91,6 +91,11 @@
 
       <button>Submit Your Taco</button>
       </div>
+    </form>
+  
+
+    <form method="POST" th:action="@{/logout}" id="logoutForm">
+      <input type="submit" value="Logout"/>
     </form>
   </body>
 </html>

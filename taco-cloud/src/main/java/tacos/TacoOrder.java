@@ -11,6 +11,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -56,6 +57,9 @@ public class TacoOrder implements Serializable {
 
   @Digits(integer=3, fraction=0, message="Invalid CVV")
   private String ccCVV;
+
+  @ManyToOne
+  private User user;
 
   @OneToMany(cascade = CascadeType.ALL)
   private List<Taco> tacos = new ArrayList<>();

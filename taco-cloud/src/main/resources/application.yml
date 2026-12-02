@@ -1,4 +1,13 @@
+server:
+  port: 9191
+
 spring:
   datasource:
     generate-unique-name: false
     name: tacocloud
+
+logging:
+  level:
+    root: INFO
+    tacos: INFO
+    org.springframework.security: INFO
