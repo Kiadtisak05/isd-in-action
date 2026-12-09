@@ -12,7 +12,7 @@
 
     <groupId>tacos</groupId>
     <artifactId>taco-cloud-parent</artifactId>
-    <version>0.0.7-SNAPSHOT</version>
+    <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Taco Cloud Parent</name>
     <description>Parent POM for Taco Cloud Multi-Module Project (Ch07)</description>
@@ -25,7 +25,7 @@
     </properties>
 
     <modules>
-        <!-- <module>tacocloud-domain</module> -->
+        <module>tacocloud-domain</module>
         <!-- <module>tacocloud-data</module> -->
         <!-- <module>tacocloud-security</module> -->
         <!-- <module>tacocloud-web</module> -->
