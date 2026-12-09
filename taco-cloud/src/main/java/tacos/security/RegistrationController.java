@@ -1,4 +1,4 @@
-package tacos.web;
+package tacos.security;
 
 import jakarta.validation.Valid;
 
